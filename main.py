@@ -10,7 +10,7 @@ init_fonts()
 
 # Create window
 WIN = pygame.display.set_mode((WIDTH, HEIGHT))
-pygame.display.set_caption("LinkedIn Profile Builder Game")
+pygame.display.set_caption("LinkedIn Profile Toxic Game")
 
 # Main
 if __name__ == "__main__":
