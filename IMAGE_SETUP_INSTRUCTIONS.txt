@@ -1,0 +1,92 @@
+PROFILE PICTURE IMAGE SETUP INSTRUCTIONS
+=========================================
+
+Your ProfilePicture class has been updated to use real images!
+
+FOLDER STRUCTURE:
+-----------------
+Create this folder structure in your project:
+
+PythonProject/
+├── assets/
+│   └── images/
+│       ├── engineer.png
+│       ├── designer.png
+│       ├── developer.png
+│       ├── manager.png
+│       ├── teacher.png
+│       ├── artist.png
+│       ├── scientist.png
+│       └── writer.png
+
+
+HOW TO GET PROFESSIONAL IMAGES:
+--------------------------------
+
+Option 1: Free Stock Photos (Recommended)
+- Visit: https://www.pexels.com or https://unsplash.com
+- Search for: "professional [profession name] portrait"
+- Examples:
+  * "professional engineer portrait"
+  * "professional designer portrait"
+  * "professional developer portrait"
+  * etc.
+- Download high-quality images (square format works best)
+- Save them with the exact names shown above
+
+Option 2: Generated AI Images
+- Use AI image generators like:
+  * DALL-E (https://labs.openai.com)
+  * Midjourney
+  * Stable Diffusion
+- Prompt examples:
+  * "Professional headshot of a female engineer in business attire"
+  * "Professional portrait of a male designer, clean background"
+
+Option 3: Simple Illustrations
+- Search for professional avatar illustrations
+- Sites like: flaticon.com, freepik.com
+- Look for "professional avatar" or "business person icon"
+
+
+IMAGE REQUIREMENTS:
+-------------------
+- Format: PNG, JPG, or JPEG
+- Size: Any size (will be auto-scaled to 100x100 pixels)
+- Style: Professional attire preferred
+- Background: Solid color or professional setting
+- Quality: High resolution recommended
+
+
+QUICK START COMMANDS:
+----------------------
+1. Create the folders:
+   mkdir -p assets/images
+
+2. Download 8 professional images and save them to assets/images/
+   with the exact filenames listed above.
+
+
+WHAT HAPPENS IF IMAGES ARE MISSING:
+------------------------------------
+- The game will still work!
+- Placeholder colored circles with profession initials will be shown
+- No errors will occur
+
+
+FEATURES:
+---------
+✓ Images are automatically displayed as circular profile pictures
+✓ Hover effects highlight the border (blue)
+✓ Selected pictures have a gold border
+✓ Score appears on hover (+points)
+✓ Professional labels appear below each picture
+
+
+TESTING:
+--------
+After adding images, run your game:
+   python main.py
+
+Navigate to the profile picture selection stage (after choosing skills)
+and verify that your images appear as circular profile pictures!

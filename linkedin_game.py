@@ -7,6 +7,8 @@ from profile_hashmap import ProfileHashMap
 from skill_priority_queue import SkillPriorityQueue
 from decision_tree import DecisionTree
 from profile_graph import ProfileGraph
+from profile_picture import ProfilePictureSelector
+from name_input import NameInput
 
 
 class LinkedInGame:
@@ -22,6 +24,8 @@ class LinkedInGame:
         self.selected_skills = []
         self.clock = pygame.time.Clock()
         self.running = True
+        self.profile_picture_selector = ProfilePictureSelector()
+        self.name_input = NameInput()
 
         # Initialize buttons for each stage
         self.menu_button = Button(constants.WIDTH//2 - 100, constants.HEIGHT//2, 200, 60, "Start Game", constants.BLUE)
@@ -225,7 +229,7 @@ class LinkedInGame:
             # Calculate skills score
             skills_score = sum(priority for _, priority in self.skill_queue.get_top_skills(5))
             self.profile.add_choice("Skills", ", ".join(self.selected_skills), skills_score // 5)
-            self.state = GameState.RESULTS
+            self.state = GameState.PROFILE_PICTURE
 
     def run(self):
         while self.running:
@@ -235,6 +239,17 @@ class LinkedInGame:
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     self.running = False
+
+                # Handle NAME_INPUT events separately (needs all event types)
+                if self.state == GameState.NAME_INPUT:
+                    result = self.name_input.handle_event(event)
+                    if result == "continue":
+                        # Store user data in profile
+                        user_data = self.name_input.get_user_data()
+                        self.profile.add_choice("User Info",
+                                               f"{user_data['name']} - {user_data['title']}",
+                                               0)  # No score for personal info
+                        self.state = GameState.RESULTS
 
                 if event.type == pygame.MOUSEBUTTONDOWN:
                     if self.state == GameState.MENU:
@@ -252,6 +267,16 @@ class LinkedInGame:
 
                     elif self.state == GameState.SKILLS:
                         self.handle_skills()
+
+                    elif self.state == GameState.PROFILE_PICTURE:
+                        result = self.profile_picture_selector.handle_click(mouse_pos)
+                        if result == "continue":
+                            # Add profile picture choice to profile
+                            pic_data = self.profile_picture_selector.get_selected_data()
+                            if pic_data:
+                                self.profile.add_choice("Professional Avatar", pic_data["name"], pic_data["score"])
+                                self.decision_tree.add_decision("Professional Avatar", pic_data["name"])
+                            self.state = GameState.NAME_INPUT
 
                     elif self.state == GameState.RESULTS:
                         if self.restart_button.is_clicked(mouse_pos):
@@ -273,6 +298,11 @@ class LinkedInGame:
                 for btn in self.skill_buttons:
                     btn.update_hover(mouse_pos)
                 self.finish_button.update_hover(mouse_pos)
+            elif self.state == GameState.PROFILE_PICTURE:
+                self.profile_picture_selector.update_hover(mouse_pos)
+            elif self.state == GameState.NAME_INPUT:
+                dt = self.clock.get_time()
+                self.name_input.update(mouse_pos, dt)
             elif self.state == GameState.RESULTS:
                 self.restart_button.update_hover(mouse_pos)
 
@@ -287,6 +317,10 @@ class LinkedInGame:
                 self.draw_choice_stage("Choose Your Bio/Summary", self.bio_buttons, "Bio")
             elif self.state == GameState.SKILLS:
                 self.draw_skills_stage()
+            elif self.state == GameState.PROFILE_PICTURE:
+                self.profile_picture_selector.draw(self.win)
+            elif self.state == GameState.NAME_INPUT:
+                self.name_input.draw(self.win)
             elif self.state == GameState.RESULTS:
                 self.draw_results()
 
